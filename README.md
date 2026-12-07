@@ -2,14 +2,26 @@
 
 **Tobias Gabriel Nuñez** — Aerospace Engineering Student, Universidad Tecnológica Nacional, Facultad Regional Haedo, Argentina.
 
-## 📌 Overview
+---
+
+### 🇦🇷 Resumen en Español (Para no programadores)
+Este repositorio contiene el proyecto final de reconstrucción geométrica (ingeniería inversa) de una válvula de presurización de aeronave Garrett/AiResearch (ATA 21), sin planos originales.
+
+* 📄 **Paper técnico (en inglés):** [Descargar PDF](build/Informe_Ingenieria_Inversa_Bomba.pdf)
+* 📐 **Planos de ingeniería (34 hojas):** [Descargar PDF](drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf) *(La hoja 1 es el despiece / Exploded View)*
+* 💾 **Modelos 3D (CAD):** Carpeta [CAD/](CAD/)
+* 🚀 **Descargar todo el proyecto (ZIP):** Ver la sección **Releases** a la derecha de esta página.
+
+---
+
+## 📌 Overview (English)
 
 A complete geometric reverse engineering of a Garrett/AiResearch aircraft pressurization valve (ATA 21), for which no OEM drawings were available. The package documents the dimensional survey, the restitution of a fractured main actuating stem, the parametric 3D models, and the 2D drawing sheets drafted to Argentine IRAM standards.
 
 ## 📂 Project Contents
 
 - 📄 **Technical Paper** (10 pages): [`build/Informe_Ingenieria_Inversa_Bomba.pdf`](build/Informe_Ingenieria_Inversa_Bomba.pdf)
-- 📐 **Drawing Sheets** (34 sheets): [`drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf`](drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf)
+- 📐 **Drawing Sheets** (34 sheets): [`drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf`](drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf) *(Sheet 01 is the Exploded View / BOM)*
 - 💾 **CAD Models** (32 parts + 1 assembly): [`CAD/`](CAD/) (See the [CAD README](CAD/README.md) for item mapping)
 
 ## ⚖️ Dimensional Authority Tiers
