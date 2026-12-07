@@ -1,0 +1,51 @@
+%==============================================================================
+% Section 2: Methodology
+%==============================================================================
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Disassembly and Survey Protocol}
+
+The unit was fully disassembled and its 32 components were surveyed in order of increasing difficulty: first the simpler primary parts, such as the polymer chamber housings, then the more complex primary parts, and finally the fasteners. This planned order was not always followed, owing to tool availability. Item numbers are arbitrary and follow the exploded-view bill of materials; they do not imply an assembly or modeling order. No hand sketches were produced: each part was measured and modeled directly in Autodesk Fusion~360. The main difficulty was the large number of dimensions required per part.
+
+\subsection{Measurement and Adopted Values}
+
+All dimensions were taken with a \SI{150}{\milli\meter} vernier caliper (Harden) with a resolution of \SI{0.05}{\milli\meter}. Each dimension was measured two to three times from different orientations; when the readings did not repeat, a further reading was taken, and the mode of the set was adopted instead of the arithmetic mean. This choice was deliberate. The dominant error sources were judged to be mechanical defects of the part, such as dents and deformation, rather than parallax or reading error, and a mean would yield a value that was never observed on the part, whereas the mode retains an actually measured and most frequent value. Because the caliper resolves in discrete steps, repeated readings are common and the mode is well defined.
+
+\subsection{Datum and Modeling Strategy}
+
+Each part was modeled in its own Fusion~360 file, with dimensions entered directly in a sketch on the active working plane. Overall dimensions were taken first, and the part was approximated by a basic geometric solid from which features were obtained by removing material and adding detail. The global datum of the assembly is the lower chamber housing (item~9), and the remaining components were positioned relative to it.
+
+\subsection{Authority Hierarchy and Interference Verification}
+
+Conflicts between dimensions were resolved according to the authority hierarchy of \cref{tab:authority}. The bill of materials (BOM) serves as the ultimate authority for part identification and quantity. In practice, no direct conflict between tiers arose, but the tiers describe the source of authority of each dimension, not the proportion of dimensions in each tier. Because the caliper resolution (\SI{0.05}{\milli\meter}) was comparable to or larger than the deviations introduced by wear on many features, the direct reading of a feature was frequently not adopted as the highest-authority value; the fit-derived value from its mating part was. Consequently, the majority of dimensions in the final model are Tier~F, with Tier~M reserved for features whose direct measurement was demonstrably reliable at or below the instrument resolution. A feature was treated as damaged only when gross irregularities or visible damage were apparent; no fine inspection was performed. The only component in which an irregular fracture eliminated the physical reference was the main actuating stem (item~5), whose clevis tip was torn off across the pin bore. Two dimensions of that clevis---the axial position of the pin-bore centerline and the retaining wall ligament above it---could not be recovered from any surviving reference and were therefore assigned (Tier~A). They were resolved in the final assembly by using the Fusion~360 joint and motion-link tools to move and rotate the stem together with the valve lever until it correctly engaged with the cylindrical guide pin (item~32) and articulation fork (item~21). The elastomer diaphragm (item~4) showed wear, but its original geometry was not affected. Assigned values follow an empirical, self-defined conservative criterion: a reasonable value that neither generates interference with the motion of the parts nor uses excessive material. No formal method was applied.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dimensional authority hierarchy.}
+\label{tab:authority}
+\begin{tabularx}{\linewidth}{@{}clXl@{}}
+\toprule
+Tier & Source of value & Role in conflicts & Priority \\
+\midrule
+M & Direct measurement on surviving geometry & Preserved whenever an interference arises & Highest \\
+F & Fit with mating parts and assembly coherence & Yields only to M & Second \\
+A & Assigned by conservative engineering judgment & Adjusted to remove interference & Lowest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Interference was verified by placing the mechanism at its critical positions, at the stops of the moving parts, using rotational joints and motion links in Fusion~360; no interference was found.
+
+\subsection{Threads and Material Assumptions}
+
+Threads were identified without thread gauges. The crests were counted and measured from the first to the last crest to obtain the pitch, and the result was matched against unified thread (UNC) tables as specified by ASME B1.1~\cite{asme_b1_1}, since the unit is of American origin (Garrett AiResearch, Arizona). The modeled and the real threads were compared visually and agreed.
+
+No material testing was performed, and all materials are assumptions based on empirical screening. Metallic parts were screened with a neodymium magnet to separate magnetic from non-magnetic ones, and were further classified by relative weight and surface oxidation patterns. The polymer parts were assumed to be glass-fiber-reinforced polyamide (PA66-GF) based on their apparent visual texture and relative density, discarding PET. For example, item~8 was assumed to be anodized aluminum because of its much lower weight, and the pneumatic elbow (item~2, AN823) was assumed to be blue-anodized 6061-T6 aluminum based on its surface finish. The reinforced elastomer of the diaphragm is likewise an assumption. Specific alloy designations within each class were not verified.
+
+\subsection{Validation and Limitations}
+
+The model was validated by virtual assembly: the final fit of each component, including internal features, was inspected in the CAD render view and compared in parallel with the physical unit. The model is nominal; no tolerances or fits were assigned, and its dimensional error, which certainly exists, was not quantified. The caliper resolution bounds each individual reading but is not an estimate of the total model uncertainty.
+
+The model's total dimensional uncertainty was not formally quantified. For intact cylindrical features, the dominant contributions are caliper resolution (\SI{0.05}{\milli\meter}) and operator reading/parallax (estimated to be at most \SI{0.05}{\milli\meter}), suggesting combined values of the order of \SI{0.1}{\milli\meter}. However, for deformed, worn, or incompletely accessible features, the uncertainty is dominated by part deformation itself, which was not measured. Visual inspection suggests deviations possibly exceeding \SI{0.1}{\milli\meter} on such features, but this bound is not supported by a metrological baseline (no coordinate measuring machine or optical comparison was performed). Because the majority of dimensions in the final model are Tier~F rather than Tier~M (as discussed above in \cref{sec:methodology}), the total model uncertainty is dominated by fit-derived propagation---i.e., the consistency between mating features---rather than by instrument resolution, and this propagation was not formally quantified. The values stated here are therefore order-of-magnitude indicators, not a formal uncertainty budget, and must not be used to assess fitness for manufacturing or any safety-critical application.

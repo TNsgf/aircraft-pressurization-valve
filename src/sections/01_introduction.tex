@@ -1,0 +1,39 @@
+%==============================================================================
+% Section 1: Introduction
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Aircraft environmental control and cabin pressurization systems, classified under \ATA{21} of the ATA iSpec 2200 standard~\cite{ata2200}, regulate internal fuselage pressure and air renewal to ensure structural integrity and physiological safety during high-altitude flight. Within these pneumatic architectures, pressurization valves and ancillary regulating assemblies must sustain tight dimensional tolerances across housing interfaces, sealing lands, and mounting flanges to prevent pressure losses under cyclic operational loads.
+
+In legacy aerospace fleets and training environments, serviceable or repairable hardware frequently outlives the availability of original equipment manufacturer (OEM) documentation. Once such a unit is withdrawn from service, the absence of manufacturing drawings, assembly manuals, and overhaul specifications prevents direct component replacement, technical instruction, or baseline configuration control. Reconstructing a reliable digital definition under these constraints requires a systematic reverse engineering workflow capable of separating original design intent from operational wear and physical damage.
+
+This paper documents the geometric reverse engineering and functional restoration of a Garrett / AiResearch aircraft pressurization valve, recovered in a non-serviceable, incomplete condition and without access to OEM blueprints or technical manuals. The scope of the reconstruction is strictly geometric and functional: surviving components were dimensionally surveyed, whereas fractured, worn, or incomplete features were restored through mechanical fit, assembly coherence, and pneumatic interface logic. Here, functional restoration refers to geometry and interfaces, without operational testing, and no analytical fluid-dynamic or structural sizing calculations were performed.
+
+All dimensions originate from direct measurement of the surviving hardware, but not all were measured on the feature they describe. To keep the reconstruction consistent, every dimension was assigned to one of three tiers with a strict order of authority. Measured values (M) carry the highest priority and are preserved whenever an interference arises. Fit-derived values (F), obtained from mating-part and assembly coherence, rank second. Assigned values (A), defined conservatively where no physical reference survived, rank last; they form the most flexible layer and are the ones adjusted to remove interference, so that they never override the chain of authority set by measured and fit-derived values. Because the tiers describe the source of authority of each dimension and not the proportion of dimensions in each tier, a single component may contain a mixture of M, F, and A values; the distribution of dimensions across tiers is discussed in \cref{sec:methodology}. Modeling and drafting procedures follow the Autodesk Fusion~360 documentation~\cite{fusionhelp} and the course methodology~\cite{coursenotes}.
+
+The contribution of this work is a reproducible, documented workflow for recovering a complete digital definition of an undocumented pneumatic unit, together with the resulting CAD data package, which can serve as a baseline for training, configuration control, and future analysis. The model is intended for educational and documentation purposes only, under the conditions stated in the Disclaimer preceding this section.
+
+The resulting technical data package comprises 32 individual parametric solid models and one complete assembly built in Autodesk Fusion~360, accompanied by 34 normalized 2D drawing sheets drafted in AutoCAD: two A3 assembly sheets (exploded and general assembly views) and 32 A4 part-detail sheets. The remainder of this paper is organized as follows: \cref{sec:methodology} outlines the dimensional survey protocol, the datum selection criteria, and the distribution of dimensions across authority tiers; \cref{sec:architecture} describes the internal architecture of the valve and the geometric restitution decisions applied to damaged parts; \cref{sec:modeling} details the parametric CAD strategy and 2D drafting standards; and \cref{sec:conclusions} summarizes validation findings, current limitations, and future work. The complete set of drawing sheets is available from the author as a supplementary technical annex.
+
+%------------------------------------------------------------------------------
+% Figure 1: General view and disassembled state (as-received baseline)
+%------------------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.33\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{fig01a_valve_as_received.png}
+    \caption{As-received condition.}
+    \label{fig:valve_received}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.62\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, keepaspectratio]{fig01b_valve_disassembled.png}
+    \caption{Disassembled main components.}
+    \label{fig:valve_disassembled}
+  \end{subfigure}
+  \caption{General view of the aircraft pressurization valve prior to dimensional survey: (a)~complete unit with surface wear; (b)~disassembled main components.}
+  \label{fig:real_pump}
+\end{figure}

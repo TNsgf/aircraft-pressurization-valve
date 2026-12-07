@@ -1,0 +1,213 @@
+%==============================================================================
+% Copyright (c) 2026 Tobias Gabriel Nuñez
+% This LaTeX source code and the resulting document are licensed under a
+% Creative Commons Attribution 4.0 International License (CC BY 4.0).
+% License terms: https://creativecommons.org/licenses/by/4.0/
+%==============================================================================
+% Geometric Reverse Engineering and Functional Restoration of an Aircraft
+% Pressurization Valve -- Technical Publication
+%
+% Structure : AIAA-style paper (abstract, keywords, nomenclature, numeric refs)
+% Reference : NASA SP-7084 (publication conventions), ATA iSpec 2200 Ch. 21
+% Target    : 10 pages (main paper); drawing sheets are a separate annex
+%==============================================================================
+\documentclass[11pt, a4paper]{article}
+
+%------------------------------------------------------------------------------
+% Encoding and language
+%------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+%------------------------------------------------------------------------------
+% Page layout and typography
+%------------------------------------------------------------------------------
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%------------------------------------------------------------------------------
+% Mathematics and units
+%------------------------------------------------------------------------------
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol, group-separator={,}, output-decimal-marker={.}, detect-all}
+
+%------------------------------------------------------------------------------
+% Graphics, tables, captions
+%------------------------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{../assets/images/}{assets/images/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
+\usepackage{subcaption}
+
+%------------------------------------------------------------------------------
+% Headers and footers
+%------------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textsc{Reverse Engineering of an Aircraft Pressurization Valve}}
+\rhead{\footnotesize Nu\~nez}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \cfoot{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+%------------------------------------------------------------------------------
+% Bibliography (numeric, AIAA-like)
+%------------------------------------------------------------------------------
+\usepackage[numbers, sort&compress]{natbib}
+\bibliographystyle{unsrt}
+
+%------------------------------------------------------------------------------
+% Hyperlinks, cross-references and XMP metadata
+%------------------------------------------------------------------------------
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+
+% hyperxmp: writes an XMP packet into the PDF, in addition to the classic
+% /Info dictionary populated by hyperref. Must be loaded AFTER hyperref.
+\usepackage{hyperxmp}
+
+\hypersetup{
+  pdftitle       = {Geometric Reverse Engineering and Functional Restoration of an Aircraft Pressurization Valve},
+  pdfauthor      = {Tobias Gabriel Nuñez},
+  pdfsubject     = {ATA iSpec 2200 Chapter 21 - Air Conditioning / Pressurization},
+  pdfkeywords    = {reverse engineering, CAD, pressurization, ATA 21, Fusion 360},
+  pdfcopyright   = {© 2026 Tobias Gabriel Nuñez. Licensed under CC BY 4.0.},
+  pdflicenseurl  = {https://creativecommons.org/licenses/by/4.0/},
+  pdfpubtype     = {Technical Report},
+  pdfdate        = {2026-12-05},
+  % pdfpublication intentionally omitted: this work was produced as a
+  % first-year course project and is not an institutional publication.
+}
+
+% cleveref must be loaded after hyperref and hyperxmp.
+\usepackage[capitalise, nameinlink]{cleveref}
+
+%------------------------------------------------------------------------------
+% Project macros
+%------------------------------------------------------------------------------
+\newcommand{\ATA}[1]{ATA~#1}
+
+%------------------------------------------------------------------------------
+% Title block
+%------------------------------------------------------------------------------
+\title{%
+  \textbf{Geometric Reverse Engineering and Functional Restoration of an
+  Aircraft Pressurization Valve}\\[0.6ex]
+  \large Dimensional Survey, Restitution of Damaged Components and
+  3D/2D CAD Documentation Without OEM Drawings%
+}
+\author{%
+  Tobias Gabriel Nu\~nez\\[0.3ex]
+  \small Aerospace Engineering Student, Universidad Tecnol\'ogica Nacional,\\
+  Facultad Regional Haedo, Argentina%
+}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+%------------------------------------------------------------------------------
+% Abstract and keywords
+%------------------------------------------------------------------------------
+\begin{abstract}
+\noindent
+This paper documents the geometric reverse engineering of a Garrett/AiResearch aircraft pressurization valve for which no original equipment manufacturer (OEM) drawings were available. The primary challenge involved recovering the geometry of a fractured main actuating stem. A dimensional survey was conducted using a 0.05 mm resolution vernier caliper, and geometric uncertainties were resolved through a strict three-tier authority hierarchy: Measured, Fit-derived, and Assigned. The operating principle was inferred from the surviving geometry, and a virtual assembly in Autodesk Fusion~360 showed interference-free motion at the critical positions. The resulting technical data package comprises 32 individual parametric solid models, one constrained assembly, and 34 2D drawing sheets drafted in AutoCAD following Argentine IRAM standards. The reconstructed package shows close visual and geometric agreement with the physical unit. However, because the model is nominal and derived from a single specimen (\(n=1\)), manufacturing tolerances remain unquantified. This workflow provides a documented baseline for configuration control and training in legacy aerospace fleets where OEM data is permanently lost.
+\end{abstract}
+
+\noindent\textbf{Keywords:} reverse engineering; geometric restitution;
+pressurization system; ATA~21; parametric CAD; technical documentation
+
+\smallskip
+\noindent\textbf{Supplementary material:}
+Available upon request from the author.
+
+%------------------------------------------------------------------------------
+% Disclaimer
+%------------------------------------------------------------------------------
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\small
+\textbf{Educational Disclaimer.} This work is intended for educational and documentation
+purposes only. The digital definition presented here was reconstructed from a
+decommissioned unit without access to OEM drawings, specifications, or
+overhaul manuals. Dimensions classified as fit-derived or assigned were
+established by engineering judgment and interference checks, not by OEM data,
+analytical sizing, or operational testing. This material has not been
+reviewed, approved, or certified by the original equipment manufacturer or by
+any airworthiness authority, and it does not constitute approved technical
+data. It must not be used to manufacture, repair, overhaul, or return to
+service any flight hardware, nor as a substitute for OEM technical
+publications. Trade names are used for identification only and remain the
+property of their respective owners; no affiliation or endorsement is implied.
+The author assumes no responsibility for any use of this material beyond its
+stated purpose.
+
+\smallskip
+\textbf{Technical Reliability and Fitness Disclaimer.} The reconstructed geometry is an engineering approximation derived from a single physical specimen. Dimensional accuracy, material properties, manufacturing tolerances, structural integrity, pressure integrity, fatigue resistance, and operational performance have not been established or certified. Virtual assembly and kinematic checks do not constitute physical qualification, functional testing, or airworthiness approval. No representation is made regarding the suitability of this reconstruction for any operational, manufacturing, maintenance, or safety-critical application.
+\end{minipage}}
+\end{center}
+
+\smallskip
+\noindent\small\textbf{License:} \copyright~2026 Tobias Gabriel Nu\~nez.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+%------------------------------------------------------------------------------
+% Nomenclature
+%------------------------------------------------------------------------------
+\section*{Nomenclature}
+\addcontentsline{toc}{section}{Nomenclature}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{1.5em}}X@{}}
+\textbf{ATA} & Air Transport Association (iSpec 2200 chapter system)\\
+\textbf{CAD} & Computer-aided design\\
+\textbf{OEM} & Original equipment manufacturer\\
+\textbf{M}   & Measured dimension (highest authority)\\
+\textbf{F}   & Fit-derived dimension (second authority)\\
+\textbf{A}   & Assigned dimension (lowest authority, most flexible)\\
+\end{tabularx}
+
+%------------------------------------------------------------------------------
+% Main sections
+%------------------------------------------------------------------------------
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_restitution_architecture}
+\input{sections/04_modeling_and_drawings}
+\input{sections/05_conclusions}
+
+%------------------------------------------------------------------------------
+% Acknowledgments
+%------------------------------------------------------------------------------
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+This work originated as the final project of the first-year course
+\emph{Sistemas de Representación} (\textit{Engineering Drawing and
+Representation Systems}) in the Aerospace Engineering program at Universidad
+Tecnol\'ogica Nacional, Facultad Regional Haedo. The author thanks the course
+instructors for their guidance and for the freedom to choose the reverse
+engineering subject, and acknowledges the CAD and drafting foundations
+provided by the course.
+
+%------------------------------------------------------------------------------
+% References
+%------------------------------------------------------------------------------
+\bibliography{references}
+
+\end{document}

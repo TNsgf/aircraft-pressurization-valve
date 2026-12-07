@@ -1,0 +1,14 @@
+# Treat as binary (no text diff)
+*.pdf   binary
+*.step  binary
+*.stp   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.zip   binary
+
+# Normalize line endings for text files
+*.tex   text eol=lf
+*.bib   text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+authors:
+  - family-names: "Nuñez"
+    given-names: "Tobias Gabriel"
+    affiliation: "Universidad Tecnológica Nacional, Facultad Regional Haedo"
+title: "Geometric Reverse Engineering and Functional Restoration of an Aircraft Pressurization Valve"
+date-released: 2026-12-05
+license: CC-BY-4.0
+url: "https://github.com/TNsgf/aircraft-pressurization-valve-reverse-engineering"
+type: report

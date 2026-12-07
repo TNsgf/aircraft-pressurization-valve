@@ -1,0 +1,115 @@
+%==============================================================================
+% Section 3: Valve Architecture and Geometric Restitution
+%==============================================================================
+\section{Valve Architecture and Geometric Restitution}
+\label{sec:architecture}
+
+\subsection{Functional Subsystems and Operating Principle}
+
+The reconstructed unit is a pneumatically actuated butterfly modulating valve comprising 32 individual components. Based on mechanical and fluid-control roles, the assembly is organized into three functional subsystems shown in \cref{fig:exploded,fig:cad_assembly}:
+
+\begin{itemize}
+  \item \textbf{Pneumatic Actuator Chamber:} Formed by the upper and lower glass-fiber-reinforced polyamide housings (items~1 and~9) clamping the perimeter bead of the flexible elastomer diaphragm (item~4). Control pressure enters through the \ang{45} AN823 flared elbow fitting (item~2) and acts against the diaphragm supported by its metallic retainer cup (item~3). A helical compression spring (item~6), seated on the lower spring retainer (item~8) and preloaded via a calibrated stainless-steel shim washer (item~7), provides the opposing mechanical restoring force.
+  \item \textbf{Kinematic Transmission Linkage:} Consists of the main actuating stem (item~5) coupled to the articulation fork (item~21) through a cylindrical guide pin (item~32). The linkage is supported by a bent chromated aluminum structural bracket (item~10) bolted to the valve body, while a conical compression spring (item~20) and a helical shaft return spring (item~16) stabilize axial play and angular return.
+  \item \textbf{Main Flow Duct and Butterfly Assembly:} Centered on the cast aluminum valve body (item~23), which houses the cadmium-plated alloy-steel pivot shaft subassembly (item~15). Two stainless-steel shutter discs (items~25 and~27) sandwich an elastomer seal ring (item~26) to form the modulating butterfly closure inside the main airflow bore.
+\end{itemize}
+
+The operating principle was inferred from the reconstructed geometry. During operation, conditioned control air enters the upper chamber through the AN823 fitting (item~2), generating a pressure differential across the diaphragm (item~4). Once the pneumatic force exceeds the preload of the main compression spring (item~6), the diaphragm and stem (item~5) translate linearly downward. The slotted clevis at the tip of the stem drives the cylindrical guide pin (item~32), which in turn rotates the articulation fork (item~21). This converts the linear actuator stroke into angular displacement of the butterfly shaft (item~15). This rotation opens the butterfly shutter discs (items~25--27), regulating the passage of pressurization airflow through the main duct (item~23). When control pressure decreases, the main spring (item~6) and the shaft return spring (item~16) drive the linkage back toward the closed position.
+
+%------------------------------------------------------------------------------
+% Figure 2: Exploded view
+%------------------------------------------------------------------------------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\linewidth]{fig02_exploded_view.pdf}
+  \caption{Exploded view of the reconstructed valve with item numbers. The full sheet and the 32-item bill of materials are given in the supplementary annex.}
+  \label{fig:exploded}
+\end{figure}
+
+%------------------------------------------------------------------------------
+% Figure 3: Reconstructed 3D CAD assembly render
+%------------------------------------------------------------------------------
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.46\linewidth]{fig03_cad_assembly_render.png}
+  \caption{Reconstructed 3D parametric assembly of the aircraft pressurization valve in Autodesk Fusion~360, illustrating the pneumatic actuator chamber, kinematic linkage, and main butterfly body.}
+  \label{fig:cad_assembly}
+\end{figure}
+
+\cref{tab:primary_bom} summarizes the primary functional components of the assembly alongside their assumed material classes. Standard unified fasteners, nuts, and washers complete the 32-part bill of materials and are itemized in full in the supplementary technical annex.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Summary of primary functional components and assumed materials (standard fasteners omitted; see supplementary annex for complete 32-item BOM).}
+\label{tab:primary_bom}
+\begin{tabularx}{\linewidth}{@{}cXl@{}}
+\toprule
+Item & Component Description & Assumed Material \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Pneumatic actuator chamber and linkage}} \\
+1  & Upper valve housing & Polyamide reinforced with fiberglass (PA66-GF) \\
+2  & \ang{45} connector elbow (AN823) & Anodized aluminum alloy (6061-T6) \\
+3  & Diaphragm support cup & Aluminum alloy\textsuperscript{\textdagger} \\
+4  & Flexible diaphragm & Reinforced elastomer (NBR)\textsuperscript{\textdagger} \\
+5  & Main actuating stem & Austenitic stainless steel (AISI 304) \\
+6  & Helical compression spring & Spring-grade stainless steel (AISI 302) \\
+7  & Adjustment washer ($36.7 \times 30.8 \times 0.6$~mm) & Cold-rolled stainless steel strip \\
+8  & Lower spring seat & Anodized aluminum \\
+9  & Lower valve housing & Reinforced polyamide (PA66-GF) \\
+10 & Bent structural bracket & Chromated aluminum alloy sheet (2024-T3) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Main flow duct and butterfly assembly}} \\
+15 & Butterfly pivot subassembly & Cadmium-plated alloy steel (SAE 4140) \\
+16 & Shaft return helical spring & Austenitic stainless steel (AISI 302) \\
+20 & Conical compression spring & Spring-grade stainless steel (AISI 302) \\
+21 & Articulation fork & Austenitic stainless steel (AISI 304)\textsuperscript{\textdagger} \\
+23 & Main valve body & Zinc-chromated aluminum casting (A356) \\
+25 & Upper shutter disc (butterfly A) & Austenitic stainless steel (AISI 304) \\
+26 & Shutter seal ring & Elastomer (NBR)\textsuperscript{\textdagger} \\
+27 & Lower shutter disc (butterfly B) & Austenitic stainless steel (AISI 304) \\
+32 & Cylindrical guide pin & Austenitic stainless steel (AISI 304) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+\textsuperscript{\textdagger}~Material class selected where two were plausible; selection was based on non-destructive screening only (magnet response, relative weight, surface oxidation patterns), as described in \cref{sec:methodology}. All materials in this table are assumptions; specific alloy designations within each class were not verified.
+\end{minipage}
+\end{table}
+
+\clearpage
+
+\subsection{Geometric Restitution of the Actuating Stem}
+
+The dimensional authority tiers apply to individual dimensions, not to whole components. Every one of the 32 parts contains a mixture of Tier~M and Tier~F values: features whose direct measurement was reliable at or below the caliper resolution were kept as Measured, while features whose direct reading was dominated by wear or deformation were cross-validated against their mating parts and adopted as Fit-derived. Only one part---the main actuating stem (item~5)---also contains Tier~A values, and only for two dimensions of its clevis fork. That component is therefore the only exception to the otherwise complete M/F reconstruction of the assembly, because its slotted clevis end suffered an irregular mechanical fracture that sheared off the upper portion of both fork arms across the pin bore (\cref{fig:stem_real}).
+
+The restitution of item~5 followed the strict authority hierarchy of \cref{tab:authority} without introducing arbitrary assumptions where physical references survived:
+
+\begin{enumerate}
+  \item \textbf{Measured features (Tier~M):} The circular lower flange, shaft diameter, and internal slot width of the clevis fork were preserved below the fracture plane and were measured directly with the vernier caliper.
+  \item \textbf{Fit-derived features (Tier~F):} Although the clevis bore walls were torn open, the diameter of the transverse pin hole was recovered directly from its mating cylindrical guide pin (item~32), which remained intact inside the articulation fork (item~21).
+  \item \textbf{Assigned features (Tier~A):} Because the fracture eliminated the physical upper boundary of the clevis, two quantities required engineering assignment: the axial position of the pin-bore centerline with respect to the stem base, and the retaining wall ligament above the bore. Within the virtual assembly, the kinematic chain was constrained at both mechanical stops of the butterfly shutter (items~25--27) and diaphragm stroke. The pin-bore centerline position was determined so that full linear travel of the diaphragm achieves full angular opening and closure of the butterfly valve without binding or over-travel, while a conservative end-wall thickness was added above the bore to ensure structural enclosure of the guide pin (\cref{fig:stem_cad}).
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+% Figure 4: Comparative restitution of the main actuating stem (item 5)
+%------------------------------------------------------------------------------
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=6.2cm, keepaspectratio]{fig04a_stem_real.png}
+    \caption{As-received stem showing clevis tip fracture.}
+    \label{fig:stem_real}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=6.2cm, keepaspectratio]{fig04b_stem_cad.png}
+    \caption{Restored parametric CAD model.}
+    \label{fig:stem_cad}
+  \end{subfigure}
+  \caption{Geometric restitution of the main actuating stem (item~5): (a)~physical evidence of the irregular fracture across the pin bore; (b)~reconstructed clevis height and bore geometry derived from assembly kinematics.}
+  \label{fig:stem_comparison}
+\end{figure}
