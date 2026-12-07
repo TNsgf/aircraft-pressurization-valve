@@ -5,12 +5,16 @@
 ---
 
 ### 🇦🇷 Resumen en Español (Para no programadores)
+
 Este repositorio contiene el proyecto final de reconstrucción geométrica (ingeniería inversa) de una válvula de presurización de aeronave Garrett/AiResearch (ATA 21), sin planos originales.
 
+**¿No estás familiarizado con GitHub?** No hay problema. Para descargar todo el proyecto (paper, planos y CAD) en un solo archivo, buscá la sección **Releases** a la derecha de tu pantalla y hacé clic en el código fuente (ZIP):
+
+![Guía de descarga](assets/images/guia_descarga.png)
+
 * 📄 **Paper técnico (en inglés):** [Descargar PDF](build/Informe_Ingenieria_Inversa_Bomba.pdf)
-* 📐 **Planos de ingeniería (34 hojas):** [Descargar PDF](drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf) *(La hoja 1 es el despiece / Exploded View)*
-* 💾 **Modelos 3D (CAD):** Carpeta [CAD/](CAD/)
-* 🚀 **Descargar todo el proyecto (ZIP):** Ver la sección **Releases** a la derecha de esta página.
+* 📐 **Planos de ingeniería (34 hojas):** [Descargar PDF](drawings/ANEXO_LAMINAS_RECON_COMPLETO_META.pdf) *(La hoja 01 es el despiece / Exploded View)*
+* 💾 **Modelos 3D (CAD):** Ver la carpeta [CAD/](CAD/)
 
 ---
 
