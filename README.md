@@ -46,9 +46,10 @@ The only **Tier A** dimensions in the entire package are two values on the clevi
 
 This work is **for educational and documentation purposes only**. It is not approved technical data. It must not be used to manufacture, repair, overhaul, or return to service any flight hardware. See the full disclaimer on page 1 of the technical paper.
 
-## 🛠️ Build the Paper (Optional)
+## 🛠️ Build & Metadata Automation (Optional)
 
-To recompile the LaTeX source and regenerate the PDF with metadata, you need Python, LaTeX (latexmk, pdflatex), and BibTeX installed.
+**Building the Paper:**
+To recompile the LaTeX source and regenerate the paper PDF, you need Python, LaTeX (latexmk, pdflatex), and BibTeX installed. 
 
 ```bash
 python build.py
