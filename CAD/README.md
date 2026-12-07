@@ -9,7 +9,9 @@ This folder contains the 32 individual part models and 1 master assembly reconst
 
 ## 📋 Bill of Materials (BOM) Mapping
 
-Item numbers match the Exploded View (Figure 2) and Table 2 of the technical paper. Standard unified fasteners (items 11–14, 17–19, 22, 24, 28–31) are included in the `parts/` folder.
+Item numbers match the Exploded View (Figure 2) and Table 2 of the technical paper. Standard fasteners and auxiliary hardware (items 11–14, 17–19, 22, 24, 28–31) are also included in the `parts/` folder.
+
+> **Note on quantities:** There are 32 individual STEP files, corresponding to 32 unique item numbers. However, the physical assembly contains multiple instances of some components (e.g., item 11 has a quantity of 4, item 12 has a quantity of 8). The STEP files represent the geometry of each unique part; the master assembly reflects the required physical quantities.
 
 | Item | Component Description |
 |---|---|
